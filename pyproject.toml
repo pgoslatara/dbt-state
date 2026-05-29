@@ -1,0 +1,114 @@
+[project]
+name = "query-cache"
+version = "0.1.0"
+readme = "README.md"
+requires-python = ">=3.9.0"
+dependencies = [
+    "httpx-retries>=0.4.6",
+    "protobuf>=6.0.0,<7.0.0",
+]
+
+[dependency-groups]
+dev = [
+    "ruff>=0.14.1",
+    "ty",
+    "typing_extensions;python_version<'3.11'",
+    "types-authlib",
+    "types-requests",
+    "types-psycopg2",
+    "types-protobuf",
+    "types-pyperclip",
+    "types-grpcio",
+    "pytest>=8.0.0",
+    "pytest-freezegun",
+    "pytest-mock",
+    "pytest-xdist",
+    "pytest-rerunfailures",
+    "pytest-repeat",
+    "dbt-bigquery",
+    "dbt-postgres",
+    "dbt-snowflake",
+    "dbt-databricks",
+    "dbt-redshift",
+    "hatchling",
+    "tomli;python_version<'3.11'",
+    "pre-commit",
+    "grpcio-tools",
+    "mypy-protobuf",
+    "ruamel.yaml",
+    "jsonschema",
+]
+
+[tool.uv.sources]
+query_cache_protobuf = { workspace = true }
+query_cache_common = { workspace = true }
+
+[tool.uv.workspace]
+members = ["libs/*", "clients/*"]
+
+[tool.uv]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = [
+    "F401",
+    "F811",
+    "RET505",
+    "T100",
+    "ANN001",
+    "ANN002",
+    "ANN003",
+    "ANN201",
+    "ANN202",
+    "ANN205",
+    "ANN206",
+]
+extend-select = ["TID"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["ANN"]
+"tooling/**" = ["ANN"]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+skip-magic-trailing-comma = false
+line-ending = "auto"
+
+[tool.ty.environment]
+extra-paths = [
+    "clients/dbt_state/src",
+    "libs/query_cache_protobuf/src",
+    "libs/query_cache_common/src",
+]
+
+[tool.ty.rules]
+unused-ignore-comment = "warn"
+
+[tool.ty.analysis]
+allowed-unresolved-imports = [
+    "aenum.**",
+    "agate.**",
+    "fastapi.**",
+    "uvicorn.**",
+    "google.cloud.**",
+    "google_auth_oauthlib.**",
+    "pytimeparse2.**",
+]
+
+[[tool.ty.overrides]]
+rules.dataclass-field-order = "ignore"
+rules.invalid-type-form = "ignore"
+rules.invalid-method-override = "ignore"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+# Disable warnings about missing __init__.py in test directories
+pythonpath = "."
+addopts = "-n auto -ra"
