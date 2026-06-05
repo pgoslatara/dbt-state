@@ -9,4 +9,4 @@ Install this plugin for use with an older Core version (v1.7-1.11), in the same 
 pip install dbt-state
 ```
 
-Learn more at [state.dbt.com](https://state.dbt.com) and ["About dbt State"](Documentation: https://docs.getdbt.com/docs/deploy/dbt-state-about)
+Learn more at [state.dbt.com](https://state.dbt.com) and [About dbt State](https://docs.getdbt.com/docs/deploy/dbt-state-about).
